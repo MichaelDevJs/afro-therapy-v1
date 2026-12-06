@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Afro Therapy
 
-## Getting Started
+Promotional website for Afro Therapy, an independent festival brand. The public site lives in this folder. The API lives in the sibling `AT-Backend` folder.
 
-First, run the development server:
+Official domain: https://afro-therapy.com
+
+The logo in `public/brand/afro-therapy-logo.png` is the supplied Afro Therapy wordmark (vintage cream and deep plum). Do not replace it with a typed logo.
+
+## Requirements
+
+- Node.js 22
+- The API from `../AT-Backend` if you want the forms to save
+
+## Run the website
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local` if you need to change the public site URL or the API address. `API_URL` is used by the server to proxy `/api/*` to the Spring Boot app. It is not exposed as a public environment variable.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run the API
 
-## Learn More
+In `../AT-Backend`:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+mvn spring-boot:run
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The API listens on http://localhost:8080 and stores submissions in MySQL. Start that database with Docker first. The steps, including the MySQL Workbench connection, are in `../AT-Backend/README.md`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The private preview desk is http://localhost:3000/admin. The local password is `local-desk` unless you set `ADMIN_PASSWORD`. Do not commit `.env.local` or mail passwords.
 
-## Deploy on Vercel
+## What is included
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Homepage, events, event detail, sounds, community, creators, talent, partners, about, contact
+- Privacy, Impressum and terms, without invented company registration details
+- Waitlist, contact and application forms
+- Sitemap and robots.txt
+- Ticket links stay in `lib/ticketing.js` and only appear when an event has a provider URL
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Event copy, including the Berlin 2027 flagship, is edited in `lib/events.js`. Musical communities are edited in `lib/communities.js`.
+
+## Xfrizon
+
+Xfrizon was reviewed. It does not expose an Afro Therapy waitlist or enquiry API. Its support contact endpoint is for Xfrizon support mail, so this site does not call it. Forms go to the Afro Therapy API.
+
+## Production
+
+```bash
+npm run build
+npm start
+```
+
+Set `NEXT_PUBLIC_SITE_URL` and `API_URL` for the real hosts before building. Do not deploy until the Impressum has verified company details and the mail provider is configured. This repository does not deploy itself.
+
+## Checks
+
+```bash
+npm run lint
+npm run build
+```

@@ -1,7 +1,10 @@
 import { Bebas_Neue, Fraunces, Outfit } from "next/font/google";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { events } from "@/lib/events";
+import { eventCta } from "@/lib/event-status";
 import { site } from "@/lib/site";
+import { ticketHref } from "@/lib/ticketing";
 import "./globals.css";
 
 const display = Bebas_Neue({
@@ -56,6 +59,14 @@ export const metadata = {
   },
 };
 
+function primaryCta() {
+  const onSale = events.find((event) => eventCta(event).type === "tickets" && ticketHref(event));
+  if (onSale) {
+    return { href: ticketHref(onSale), label: "Get tickets", shortLabel: "Tickets", external: true };
+  }
+  return { href: "/#waitlist", label: "Join the waitlist", shortLabel: "Waitlist", external: false };
+}
+
 export default function RootLayout({ children }) {
   return (
     <html
@@ -69,7 +80,7 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader cta={primaryCta()} />
         <main id="content" className="flex-1">
           {children}
         </main>

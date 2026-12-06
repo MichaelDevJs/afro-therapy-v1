@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { nav } from "@/lib/site";
 
-export default function SiteHeader() {
+export default function SiteHeader({ cta }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -13,11 +14,12 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-plum/20 bg-cream">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Link href="/" aria-label="Afro Therapy home" onClick={() => setOpen(false)}>
-          <img
+          <Image
             src="/brand/afro-therapy-logo.png"
             alt="Afro Therapy"
             width={1254}
             height={1254}
+            priority
             className="h-16 w-auto md:h-20"
           />
         </Link>
@@ -34,12 +36,25 @@ export default function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <Link
-            href="/#waitlist"
-            className="bg-plum px-4 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-paper hover:bg-plum-deep"
-          >
-            Join the waitlist
-          </Link>
+          {cta.external ? (
+            <a
+              href={cta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-plum px-3 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-paper hover:bg-plum-deep sm:px-4"
+            >
+              <span className="sm:hidden">{cta.shortLabel}</span>
+              <span className="hidden sm:inline">{cta.label}</span>
+            </a>
+          ) : (
+            <Link
+              href={cta.href}
+              className="bg-plum px-3 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-paper hover:bg-plum-deep sm:px-4"
+            >
+              <span className="sm:hidden">{cta.shortLabel}</span>
+              <span className="hidden sm:inline">{cta.label}</span>
+            </Link>
+          )}
           <button
             type="button"
             className="border border-charcoal px-3 py-2 text-xs uppercase tracking-[0.16em] lg:hidden"
