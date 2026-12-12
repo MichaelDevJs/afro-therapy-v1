@@ -66,19 +66,22 @@ export default function AdminDesk() {
 
   if (!ready) {
     return (
-      <form onSubmit={signIn} className="mx-auto grid max-w-md gap-4 px-5 py-16">
+      <form onSubmit={signIn} noValidate className="mx-auto grid max-w-md gap-4 px-5 py-16">
         <BrandLogo mark="symbol" size={48} />
         <p className="text-xs uppercase tracking-[0.28em]">Desk</p>
         <h1 className="font-display text-6xl leading-none text-plum">Preview</h1>
         <p>Waitlist, enquiries, applications, Black-owned brands, playlists and DJ sessions saved in the XFRORAVE database.</p>
-        <label className="text-xs uppercase tracking-[0.18em]">
+        <label className="grid gap-2 text-xs uppercase tracking-[0.18em]">
           Password
           <input
+            name="password"
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="mt-2 w-full border border-charcoal/30 bg-paper px-3 py-3 text-base normal-case tracking-normal"
+            className="w-full border border-charcoal/30 bg-paper px-3 py-3 text-base normal-case tracking-normal"
+            style={{ textTransform: "none" }}
             autoComplete="current-password"
+            spellCheck={false}
           />
         </label>
         {error ? <p className="text-sm text-plum">{error}</p> : null}
