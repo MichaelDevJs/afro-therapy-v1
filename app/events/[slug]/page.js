@@ -186,7 +186,7 @@ function eventStructuredData(event) {
     },
     organizer: {
       "@type": "Organization",
-      name: "Afro Therapy",
+      name: "XFRORAVE",
       url: site.url,
     },
   };

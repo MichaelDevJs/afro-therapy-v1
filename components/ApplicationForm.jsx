@@ -122,7 +122,7 @@ export default function ApplicationForm({ roles, submitLabel, includeCommunities
           onChange={update}
           required
         />
-        <span>I have read the privacy notice and agree to Afro Therapy using these details to review this application.</span>
+        <span>I have read the privacy notice and agree to XFRORAVE using these details to review this application.</span>
       </label>
       {status === "error" ? (
         <p className="text-sm text-plum" role="alert">

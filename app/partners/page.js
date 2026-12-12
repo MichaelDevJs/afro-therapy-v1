@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 
 export const metadata = {
   title: "Partnerships",
-  description: "Sponsorship and brand partnerships for Afro Therapy in Germany and Europe.",
+  description: "Sponsorship and brand partnerships for XFRORAVE in Germany and Europe.",
   alternates: { canonical: "/partners" },
 };
 

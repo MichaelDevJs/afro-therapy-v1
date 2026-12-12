@@ -21,7 +21,7 @@ export default function BrandsPage() {
     <>
       <PageHero kicker="Black Business Therapy" title="Black owned. Globally recognised.">
         <p>
-          A permanent Afro Therapy initiative for Black-owned businesses across the diaspora. A place here is
+          A permanent XFRORAVE initiative for Black-owned businesses across the diaspora. A place here is
           recognition. It is not a paid sponsorship, and it is not reserved for one festival year.
         </p>
       </PageHero>

@@ -4,7 +4,7 @@ import { talentRoles } from "@/lib/site";
 
 export const metadata = {
   title: "Artists & DJs",
-  description: "Artists, DJs, dancers, photographers and videographers for Afro Therapy.",
+  description: "Artists, DJs, dancers, photographers and videographers for XFRORAVE.",
   alternates: { canonical: "/talent" },
 };
 

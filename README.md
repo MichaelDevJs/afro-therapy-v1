@@ -1,10 +1,10 @@
-# Afro Therapy
+# XFRORAVE
 
-Promotional website for Afro Therapy, an independent festival brand. The public site lives in this folder. The API lives in the sibling `AT-Backend` folder.
+Public website for XFRORAVE. The API lives in the sibling `AT-Backend` folder.
 
-Official domain: https://afro-therapy.com
+The public URL stays in `NEXT_PUBLIC_SITE_URL` until a new domain is supplied. The current default is https://afro-therapy.com.
 
-The logo in `public/brand/afro-therapy-logo.png` is the supplied Afro Therapy wordmark (vintage cream and deep plum). Do not replace it with a typed logo.
+The wordmark and XR symbol are the PNG files in `public/brand`, referenced from `lib/brand.js` and rendered by `BrandLogo`. Do not redraw or stretch them.
 
 ## Requirements
 
@@ -36,17 +36,17 @@ The private preview desk is http://localhost:3000/admin. The local password is `
 
 ## What is included
 
-- Homepage, events, event detail, sounds, community, creators, talent, partners, about, contact
+- Homepage, events, event detail, sounds, community pages, music playlists, DJ sessions, creators, talent, partners, Black-owned brands, about, contact
 - Privacy, Impressum and terms, without invented company registration details
 - Waitlist, contact and application forms
 - Sitemap and robots.txt
 - Ticket links stay in `lib/ticketing.js` and only appear when an event has a provider URL
 
-Event copy, including the Berlin 2027 flagship, is edited in `lib/events.js`. Musical communities are edited in `lib/communities.js`.
+Event copy, including the Berlin 2027 flagship, is edited in `lib/events.js`. Musical communities are edited in `lib/communities.js`. Playlists and DJ sessions are edited in the desk and stored by the API. Keep community ids in `lib/communities.js` aligned with `CommunityCatalog` in the API.
 
 ## Xfrizon
 
-Xfrizon was reviewed. It does not expose an Afro Therapy waitlist or enquiry API. Its support contact endpoint is for Xfrizon support mail, so this site does not call it. Forms go to the Afro Therapy API.
+Xfrizon was reviewed. It does not expose an Afro Therapy waitlist or enquiry API. Its support contact endpoint is for Xfrizon support mail, so this site does not call it. Forms go to the XFRORAVE API.
 
 ## Production
 

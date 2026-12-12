@@ -4,7 +4,7 @@ import { creatorRoles } from "@/lib/site";
 
 export const metadata = {
   title: "Creators & Dancers",
-  description: "The Afro Therapy creator and ambassador programme for influencers, dancers, collectives and promoters.",
+  description: "The XFRORAVE creator and ambassador programme for influencers, dancers, collectives and promoters.",
   alternates: { canonical: "/creators" },
 };
 

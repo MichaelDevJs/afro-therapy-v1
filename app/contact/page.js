@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   title: "Contact",
-  description: "Business enquiries for Afro Therapy: bookings, partnerships, press and production.",
+  description: "Business enquiries for XFRORAVE: bookings, partnerships, press and production.",
   alternates: { canonical: "/contact" },
 };
 

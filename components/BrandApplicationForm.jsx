@@ -144,10 +144,10 @@ export default function BrandApplicationForm() {
         I declare that this is a Black-owned business.
       </Check>
       <Check name="displayPermission" checked={form.displayPermission} onChange={update} error={fields.displayPermission}>
-        Afro Therapy may display the logo, photographs and description I submit, on the website and on festival screens.
+        XFRORAVE may display the logo, photographs and description I submit, on the website and on festival screens.
       </Check>
       <Check name="privacyAccepted" checked={form.privacyAccepted} onChange={update} error={fields.privacyAccepted}>
-        I have read the privacy notice and agree to Afro Therapy using these details to review this application.
+        I have read the privacy notice and agree to XFRORAVE using these details to review this application.
       </Check>
       {status === "error" ? (
         <p className="text-sm text-plum" role="alert">

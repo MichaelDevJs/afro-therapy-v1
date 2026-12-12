@@ -5,7 +5,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/waitlist/", "/admin"],
+      disallow: ["/waitlist/", "/admin", "/stage"],
     },
     sitemap: new URL("/sitemap.xml", site.url).toString(),
   };

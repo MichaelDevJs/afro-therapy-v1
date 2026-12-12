@@ -104,7 +104,7 @@ export default function ContactForm() {
           onChange={update}
           required
         />
-        <span>I have read the privacy notice and agree to Afro Therapy using these details to reply.</span>
+        <span>I have read the privacy notice and agree to XFRORAVE using these details to reply.</span>
       </label>
       {fields.privacyAccepted ? <p className="text-sm text-plum">{fields.privacyAccepted}</p> : null}
       {status === "error" ? (

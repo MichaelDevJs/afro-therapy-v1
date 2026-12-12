@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #d1cc91;
-  --color-plum: #791c60;
-  --color-plum-deep: #5c1549;
-  --color-charcoal: #262626;
-  --color-paper: #f1e8d2;
-  --color-lilac: #c579bd;
-  --font-display: var(--font-bebas), "Arial Narrow", Impact, sans-serif;
+  --color-cream: #f7f4ea;
+  --color-plum: #1e1e1e;
+  --color-plum-deep: #111111;
+  --color-charcoal: #1e1e1e;
+  --color-paper: #ffffff;
+  --color-lilac: #c4a0ec;
+  --color-muted: #737373;
+  --font-display: var(--font-outfit), "Segoe UI", sans-serif;
   --font-sans: var(--font-outfit), "Segoe UI", sans-serif;
   --font-serif: var(--font-fraunces), Georgia, serif;
 }
@@ -17,40 +18,29 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background: #ffffff;
   color: var(--color-charcoal);
   font-family: var(--font-sans), "Segoe UI", sans-serif;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  opacity: 0.16;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
 ::selection {
-  background: #791c60;
-  color: #f1e8d2;
+  background: #c4a0ec;
+  color: #1e1e1e;
 }
 
 :focus-visible {
-  outline: 2px solid #791c60;
+  outline: 2px solid #c4a0ec;
   outline-offset: 3px;
 }
 
 .legal h2 {
   margin-top: 2.25rem;
-  font-family: var(--font-bebas), "Arial Narrow", sans-serif;
-  font-size: 2rem;
+  font-family: var(--font-outfit), "Segoe UI", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  line-height: 1;
-  color: #791c60;
+  line-height: 1.1;
+  color: #1e1e1e;
 }
 
 .legal p,
@@ -64,4 +54,19 @@ body::before {
   margin-top: 0.85rem;
   padding-left: 1.15rem;
   list-style: disc;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import BrandLogo from "@/components/BrandLogo";
+import BrandsDesk from "@/components/BrandsDesk";
+import RoadDesk from "@/components/RoadDesk";
+import ScreenStudio from "@/components/ScreenStudio";
+import MusicDesk from "@/components/MusicDesk";
 import { communities, communityLabel } from "@/lib/communities";
 
 const TOKEN_KEY = "afrotherapy-admin-token";
@@ -13,6 +18,8 @@ export default function AdminDesk() {
   const [waitlist, setWaitlist] = useState([]);
   const [contacts, setContacts] = useState([]);
   const [applications, setApplications] = useState([]);
+  const [section, setSection] = useState("preview");
+  const [token, setToken] = useState("");
 
   async function load(activeToken) {
     const [summary, people, messages, forms] = await Promise.all([
@@ -43,6 +50,7 @@ export default function AdminDesk() {
       }
       const nextToken = body.data.token;
       sessionStorage.setItem(TOKEN_KEY, nextToken);
+      setToken(nextToken);
       setPassword("");
       await load(nextToken);
     } catch (signInError) {
@@ -52,15 +60,17 @@ export default function AdminDesk() {
 
   function signOut() {
     sessionStorage.removeItem(TOKEN_KEY);
+    setToken("");
     setReady(false);
   }
 
   if (!ready) {
     return (
       <form onSubmit={signIn} className="mx-auto grid max-w-md gap-4 px-5 py-16">
+        <BrandLogo mark="symbol" size={48} />
         <p className="text-xs uppercase tracking-[0.28em]">Desk</p>
         <h1 className="font-display text-6xl leading-none text-plum">Preview</h1>
-        <p>Waitlist, enquiries and applications saved in the Afro Therapy database.</p>
+        <p>Waitlist, enquiries, applications, Black-owned brands, playlists and DJ sessions saved in the XFRORAVE database.</p>
         <label className="text-xs uppercase tracking-[0.18em]">
           Password
           <input
@@ -80,20 +90,41 @@ export default function AdminDesk() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs uppercase tracking-[0.28em]">Desk</p>
-          <h1 className="font-display text-6xl leading-none text-plum">Preview</h1>
-        </div>
-        <button type="button" onClick={signOut} className="border border-charcoal px-4 py-2 text-xs uppercase tracking-[0.16em]">
+    <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-[14rem_1fr]">
+      <aside>
+        <BrandLogo mark="symbol" size={40} />
+        <p className="mt-4 text-xs uppercase tracking-[0.28em]">Desk</p>
+        <nav aria-label="Desk sections" className="mt-4 flex gap-2 md:flex-col">
+          <DeskLink active={section === "preview"} onClick={() => setSection("preview")}>Preview</DeskLink>
+          <DeskLink active={section === "music"} onClick={() => setSection("music")}>Music & Sessions</DeskLink>
+          <DeskLink active={section === "brands"} onClick={() => setSection("brands")}>Brands & Businesses</DeskLink>
+          <DeskLink active={section === "road"} onClick={() => setSection("road")}>Road to XFRORAVE +</DeskLink>
+          <DeskLink active={section === "screen"} onClick={() => setSection("screen")}>Screen Studio</DeskLink>
+        </nav>
+        <button type="button" onClick={signOut} className="mt-6 border border-charcoal px-4 py-2 text-xs uppercase tracking-[0.16em]">
           Close
         </button>
+      </aside>
+      {section === "road" ? (
+        <RoadDesk token={token} onUnauthorized={signOut} />
+      ) : section === "screen" ? (
+        <ScreenStudio token={token} onUnauthorized={signOut} />
+      ) : section === "brands" ? (
+        <BrandsDesk token={token} onUnauthorized={signOut} />
+      ) : section === "music" ? (
+        <MusicDesk token={token} onUnauthorized={signOut} />
+      ) : (
+      <div>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="font-display text-6xl leading-none text-plum">Preview</h1>
       </div>
-      <dl className="mt-8 grid gap-4 sm:grid-cols-3">
+      <dl className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <Stat label="Waitlist" value={overview?.waitlist ?? 0} />
         <Stat label="Enquiries" value={overview?.contacts ?? 0} />
         <Stat label="Applications" value={overview?.applications ?? 0} />
+        <Stat label="Brands" value={overview?.brands ?? 0} />
+        <Stat label="Playlists" value={overview?.playlists ?? 0} />
+        <Stat label="Sessions" value={overview?.sessions ?? 0} />
       </dl>
 
       <Section title="Audience">
@@ -160,6 +191,21 @@ export default function AdminDesk() {
         />
       </Section>
       </div>
+      )}
+    </div>
+  );
+}
+
+function DeskLink({ active, onClick, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-current={active ? "page" : undefined}
+      className={`px-3 py-2 text-left text-xs uppercase tracking-[0.14em] ${active ? "bg-plum text-paper" : "border border-charcoal/20"}`}
+    >
+      {children}
+    </button>
   );
 }
 

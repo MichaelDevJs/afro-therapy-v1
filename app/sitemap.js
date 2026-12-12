@@ -1,3 +1,4 @@
+import { communities, communitySlug } from "@/lib/communities";
 import { events } from "@/lib/events";
 import { publicPaths, site } from "@/lib/site";
 
@@ -11,5 +12,9 @@ export default function sitemap() {
     url: new URL(`/events/${event.slug}`, site.url).toString(),
     lastModified: now,
   }));
-  return [...pages, ...eventPages];
+  const soundPages = communities.map((community) => ({
+    url: new URL(`/sounds/${communitySlug(community)}`, site.url).toString(),
+    lastModified: now,
+  }));
+  return [...pages, ...eventPages, ...soundPages];
 }

@@ -4,7 +4,7 @@ import { events } from "@/lib/events";
 
 export const metadata = {
   title: "Events",
-  description: "Upcoming Afro Therapy festivals and experiences across Germany and Europe.",
+  description: "Upcoming XFRORAVE festivals and experiences across Germany and Europe.",
   alternates: { canonical: "/events" },
 };
 

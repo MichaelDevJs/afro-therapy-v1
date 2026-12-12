@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   title: "Privacy Policy",
-  description: "How Afro Therapy handles waitlist, contact, application and Black-owned brand data.",
+  description: "How XFRORAVE handles waitlist, contact, application and Black-owned brand data.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -25,6 +25,8 @@ export default function PrivacyPage() {
           <li>Waitlist: email, optional first name, city, country, optional musical interests, consent, and the time consent was given.</li>
           <li>Contact and applications: name, email, optional organisation, city and country, category, message, an optional link, and the time the privacy acknowledgement was given.</li>
           <li>Black Business Therapy: brand name, founder name, business email, city, country, category, optional website and social links, a description, logo and product photographs, participation type, ability to attend, a Black-owned self-declaration, permission to display the materials, and the time the privacy acknowledgement was given.</li>
+          <li>Artist voting: email, optional city and country, the community and artist chosen, a referral code, and whether marketing consent was given separately. The vote is counted only after the email is confirmed.</li>
+          <li>Wristband orders: email, shipping name and address, the products bought, payment status, and a payment-provider reference. Card numbers are entered on the hosted payment page and are not stored by XFRORAVE.</li>
           <li>Technical data a host needs to deliver the site, such as a standard server log. We do not add advertising cookies or tracking pixels.</li>
         </ul>
         <h2>Why</h2>
@@ -41,7 +43,7 @@ export default function PrivacyPage() {
         </p>
         <h2>Who receives it</h2>
         <p>
-          Messages are routed to the relevant Afro Therapy business inbox. If email delivery is switched on, a mail
+          Messages are routed to the relevant XFRORAVE business inbox. If email delivery is switched on, a mail
           provider such as the configured SMTP host or Brevo processes the message for us. We do not sell personal data.
           We do not send this data to an unrelated product.
         </p>
@@ -57,10 +59,17 @@ export default function PrivacyPage() {
           to a data protection authority. In Germany that is the supervisory authority of the federal state where you
           live, or the authority responsible for the controller once the Impressum names the company seat.
         </p>
+        <h2>Music players</h2>
+        <p>
+          Playlists and DJ sessions link to Spotify and YouTube. The audio is not hosted or streamed by XFRORAVE.
+          An embedded player loads only after you choose Load player. YouTube uses the privacy-enhanced
+          youtube-nocookie.com domain. Those services may then set their own cookies under their own policies. Opening
+          Listen on Spotify or Watch on YouTube leaves this website.
+        </p>
         <h2>Cookies</h2>
         <p>
-          This website does not set advertising or analytics cookies. A preference banner is not used because there is
-          nothing optional to accept. If that changes, the banner will come first.
+          This website does not set advertising or analytics cookies. Spotify and YouTube players are optional and stay
+          unloaded until you ask for them. A preference banner is not used for anything else on the site.
         </p>
       </div>
     </>

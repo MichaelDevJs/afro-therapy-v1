@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   title: "Impressum",
-  description: "Legal notice for Afro Therapy. Company registration details will be added when they are verified.",
+  description: "Legal notice for XFRORAVE. Company registration details will be added when they are verified.",
   alternates: { canonical: "/impressum" },
 };
 
@@ -15,7 +15,7 @@ export default function ImpressumPage() {
       </PageHero>
       <div className="legal mx-auto max-w-6xl px-5 py-14">
         <h2>Published now</h2>
-        <p>Brand: Afro Therapy</p>
+        <p>Brand: XFRORAVE</p>
         <p>
           Website: <a href={site.domain}>{site.domain.replace("https://", "")}</a>
         </p>
@@ -28,7 +28,7 @@ export default function ImpressumPage() {
           and the name of the responsible person are not shown on this page. They will be added before the website is
           used in production. Nothing on this page should be read as a registered address or a registration number.
         </p>
-        <p>Afro Therapy is an entertainment brand. It does not provide medical or therapeutic healthcare.</p>
+        <p>XFRORAVE is an entertainment brand. It does not provide medical or therapeutic healthcare.</p>
       </div>
     </>
   );

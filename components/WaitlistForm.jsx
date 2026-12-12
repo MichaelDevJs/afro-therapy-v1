@@ -15,8 +15,8 @@ const initial = {
   website: "",
 };
 
-export default function WaitlistForm() {
-  const [form, setForm] = useState(initial);
+export default function WaitlistForm({ initialInterests = [] }) {
+  const [form, setForm] = useState({ ...initial, interests: initialInterests });
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
   const [fields, setFields] = useState({});
@@ -44,7 +44,7 @@ export default function WaitlistForm() {
       const result = await postJson("/api/v1/waitlist", { ...form, interests: communityNames(form.interests) });
       setStatus("success");
       setMessage(result.message);
-      setForm(initial);
+      setForm({ ...initial, interests: initialInterests });
     } catch (error) {
       setStatus("error");
       setMessage(error.message);
@@ -78,7 +78,7 @@ export default function WaitlistForm() {
       <label className="flex items-start gap-3 text-sm leading-relaxed">
         <input type="checkbox" name="consent" className="mt-1" checked={form.consent} onChange={update} required />
         <span>
-          I agree to receive announcements and ticket news from Afro Therapy. I can unsubscribe at any time.
+          I agree to receive announcements and ticket news from XFRORAVE. I can unsubscribe at any time.
         </span>
       </label>
       {fields.consent ? <p className="text-sm text-plum">{fields.consent}</p> : null}

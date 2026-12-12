@@ -35,7 +35,7 @@ export default function TokenAction({ mode }) {
       <p className="mt-6 max-w-xl text-lg">
         {confirm
           ? "Confirm and we will write when tickets and announcements open."
-          : "This removes your email from Afro Therapy announcements."}
+          : "This removes your email from XFRORAVE announcements."}
       </p>
       {!token ? <p className="mt-8 text-plum">This link is missing a token.</p> : null}
       {token && status !== "success" ? (

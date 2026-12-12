@@ -1,17 +1,11 @@
-import { Bebas_Neue, Fraunces, Outfit } from "next/font/google";
-import SiteFooter from "@/components/SiteFooter";
-import SiteHeader from "@/components/SiteHeader";
+import { Fraunces, Outfit } from "next/font/google";
+import SiteFrame from "@/components/SiteFrame";
 import { events } from "@/lib/events";
 import { eventCta } from "@/lib/event-status";
+import { brand } from "@/lib/brand";
 import { site } from "@/lib/site";
 import { ticketHref } from "@/lib/ticketing";
 import "./globals.css";
-
-const display = Bebas_Neue({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-bebas",
-});
 
 const sans = Outfit({
   subsets: ["latin"],
@@ -26,8 +20,8 @@ const serif = Fraunces({
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Afro Therapy — Afro Festival Berlin 2027",
-    template: "%s — Afro Therapy",
+    default: `${site.name} — ${site.positioning}`,
+    template: `%s — ${site.name}`,
   },
   description: site.description,
   keywords: [
@@ -40,22 +34,22 @@ export const metadata = {
     "Afro Events Europe",
   ],
   openGraph: {
-    title: "Afro Therapy",
+    title: site.name,
     description: site.description,
     url: site.url,
-    siteName: "Afro Therapy",
+    siteName: site.name,
     locale: "en_GB",
     type: "website",
-    images: [{ url: "/brand/afro-therapy-logo.png", alt: "Afro Therapy" }],
+    images: [{ url: brand.assets.wordmark.onDark.src, alt: brand.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Afro Therapy",
+    title: site.name,
     description: site.description,
-    images: ["/brand/afro-therapy-logo.png"],
+    images: [brand.assets.wordmark.onDark.src],
   },
   icons: {
-    icon: "/brand/afro-therapy-logo.png",
+    icon: brand.assets.symbol.onLight.src,
   },
 };
 
@@ -71,20 +65,10 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${serif.variable} h-full antialiased`}
+      className={`${sans.variable} ${serif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <a
-          href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:px-3 focus:py-2"
-        >
-          Skip to content
-        </a>
-        <SiteHeader cta={primaryCta()} />
-        <main id="content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <SiteFrame cta={primaryCta()}>{children}</SiteFrame>
       </body>
     </html>
   );
