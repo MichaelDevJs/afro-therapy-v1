@@ -44,6 +44,10 @@ export default function AdminDesk() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ password }),
       });
+      const type = response.headers.get("content-type") || "";
+      if (!type.includes("application/json")) {
+        throw new Error("The desk could not reach the API.");
+      }
       const body = await response.json();
       if (!response.ok || !body.success) {
         throw new Error(body.message || "Could not open the desk.");
